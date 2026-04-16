@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的待办事项</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 我的待办事项</h1>
+            <div class="stats">
+                <span id="totalCount">总计: 0</span>
+                <span id="completedCount">已完成: 0</span>
+                <span id="pendingCount">待完成: 0</span>
+            </div>
+        </header>
+
+        <!-- 添加新事项表单 -->
+        <div class="add-todo-form">
+            <input type="text" id="todoInput" placeholder="输入新的待办事项..." maxlength="100">
+            <div class="form-row">
+                <select id="prioritySelect">
+                    <option value="low">低优先级</option>
+                    <option value="medium" selected>中优先级</option>
+                    <option value="high">高优先级</option>
+                </select>
+                <input type="date" id="dueDateInput">
+            </div>
+            <div class="form-row">
+                <select id="categorySelect">
+                    <option value="工作">工作</option>
+                    <option value="学习">学习</option>
+                    <option value="生活">生活</option>
+                    <option value="其他">其他</option>
+                </select>
+                <button id="addBtn">添加</button>
+            </div>
+        </div>
+
+        <!-- 筛选和排序 -->
+        <div class="filters">
+            <select id="filterStatus">
+                <option value="all">全部</option>
+                <option value="pending">待完成</option>
+                <option value="completed">已完成</option>
+            </select>
+            <select id="filterCategory">
+                <option value="all">全部分类</option>
+                <option value="工作">工作</option>
+                <option value="学习">学习</option>
+                <option value="生活">生活</option>
+                <option value="其他">其他</option>
+            </select>
+            <select id="sortBy">
+                <option value="created">创建时间</option>
+                <option value="priority">优先级</option>
+                <option value="dueDate">截止日期</option>
+            </select>
+        </div>
+
+        <!-- 待办事项列表 -->
+        <div id="todoList" class="todo-list">
+            <!-- 事项将在这里动态生成 -->
+        </div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="empty-state">
+            <p>🎉 暂无待办事项</p>
+            <p>添加一些任务开始吧！</p>
+        </div>
+    </div>
+
+    <!-- 编辑模态框 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>编辑待办事项</h3>
+            <input type="text" id="editInput" maxlength="100">
+            <select id="editPriority">
+                <option value="low">低优先级</option>
+                <option value="medium">中优先级</option>
+                <option value="high">高优先级</option>
+            </select>
+            <input type="date" id="editDueDate">
+            <select id="editCategory">
+                <option value="工作">工作</option>
+                <option value="学习">学习</option>
+                <option value="生活">生活</option>
+                <option value="其他">其他</option>
+            </select>
+            <div class="modal-buttons">
+                <button id="saveEdit">保存</button>
+                <button id="cancelEdit">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
